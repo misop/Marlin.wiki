@@ -173,11 +173,120 @@ Based on our implementation of new g-code command R to handle Picopulse settings
 * have to use 3 values for stroke
 * value set as percentage
 
+***
+### R20 Pxxx
+**command:** volp
 
+**Description:** Sets the close voltage of the valve
 
+**Command Format:** xxxvolp Where xxx = close voltage **NOTE:** Only valid in Ramp mode.
 
-**command:** 
+***
+### R21 Pxxxx
+**command:** clst
 
-**Description:** 
+**Description:** Sets the close (rise) time of the valve
 
-**Command Format:** 
+**Command Format:** xxxxclst Where xxxx = close time in µs **NOTE:** Only valid in Ramp mode.
+
+***
+### R22 Pxxxx
+**command:** opnt
+
+**Description:** Sets the open (fall) time of the valve
+
+**Command Format:** xxxxopen Where xxxx = open time in µs **NOTE:** Only valid in Ramp mode.
+
+***
+### R23 Px
+**command:** cfg1
+
+**Description:** Configures I/O 1 pin 6 for Error Reset (default), Valve Power On/ Off Control, or Valve Purge Control **NOTE:** If pin 6 is set to Valve Power On / Off Control, the drvf command must be used.
+
+**Command Format:** xcfg1 where x is:
+* 0cfg1 Sets pin 6 to Error Reset (default)
+* 1cfg1 Sets pin 6 to Valve Power On/Off Control
+* 2cfg1 Sets pin 6 to Valve Purge Control
+
+***
+### R24 Px
+**command:** cfg2
+
+**Description:** Configures I/O 1 pin 12 for Temperature Off (default), Valve Power On/Off Control, or Valve Purge Control **NOTE:** If pin 12 is set to Valve Power On / Off Control, the drvf command must be used.
+
+**Command Format:** xcfg2 where x is:
+* 0cfg2 Sets pin 12 to Temperature Off (default)
+* 1cfg2 Sets pin 12 to Valve Power On/Off Control
+* 2cfg2 Sets pin 12 to Valve Purge Control
+
+***
+### R25
+**command:** rcfg
+
+**Description:** Reads the current configuration settings for I/O 1 pins 6 and 12
+
+**Command Format:** rcfg
+
+***
+### R26
+**command:** dioi
+
+**Description:** Sets the following pins to an internally provided (non-isolated) signal:
+* I/O 1 pin 4 (GND) and pin 15 (Ext 24 Volts)
+* I/O 2 pins 17, 19, and 21 (DSUB_GND) and pin 25 (+25).
+* **NOTE:** Use this setting to configure an Ext 24 Volt pin as a courtesy power supply.
+
+**Command Format:** dioi
+
+***
+### R27
+**command:** dioe
+
+**Description:** Sets the following pins to an externally provided (non-isolated) signal:
+* I/O 1 pin 4 (GND) and pin 15 (Ext 24 Volts)
+* I/O 2 pins 17, 19, and 21 (DSUB_GND) and pin 25 (+25).
+* **NOTE:** Use this setting to configure an Ext 24 Volts pin as an externally provided source for the optically isolated inputs / outputs
+
+**Command Format:** dioe
+
+***
+### R28
+**command:** rlay
+
+**Description:** Reads the current settings (as set using the dioi and dioe commands) for the following pins:
+* I/O 1 pin 4 (GND) and pin 15 (Ext 24 Volts)
+* I/O 2 pins 17, 19, and 21 (DSUB_GND) and pin 25 (+25).
+
+**Command Format:** rlay
+
+***
+### R29
+**command:** info
+
+**Description:** Displays the controller and valve Information
+
+**Command Format:** info
+
+***
+### R30
+**command:** ralr
+
+**Description:** Retrieves the last 40 (0–39) alarm conditions that occurred; includes time and alarm name
+
+**Command Format:** ralr
+
+***
+### R31
+**command:** stat
+
+**Description:** Returns the system status (active alarms) as a bitmap or SYS OK when there are no alarms
+
+**Command Format:** stat
+
+***
+### R32
+**command:** arst
+
+**Description:** Resets a currently active alarm
+
+**Command Format:** arst
