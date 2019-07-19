@@ -4,7 +4,7 @@ This section of the wiki documents the changes needed in Marlin to use a seconda
 
 ### parser.h
 
-The default marlin g-code parser only allows interpreting the parameters from g-code commands as numbers. However, the original string is still accessible and parsed into a string array that can be accessed through the internal *value_ptr. As a _dirty hack_ this variable was made public so we can freely pass the parameters from g-code to Picopulse.
+The default marlin g-code parser only allows interpreting the parameters from g-code commands as numbers. However, the original string is still accessible and parsed into a string array that can be accessed through the internal *value_ptr. As a **dirty hack** this variable was made public so we can freely pass the parameters from g-code to Picopulse.
 
 ### parser.cpp
 
