@@ -66,6 +66,114 @@ Based on our implementation of new g-code command R to handle Picopulse settings
 * 0dpwr Valve power OFF
 * 1dpwr Valve power ON
 
+***
+### R8 Pxxx
+**command:** plok
+
+**Description:** Sets the duration of the PULSE OK TIME I/O pin output
+
+**Command Format:** xxxplok, Where xxx = PULSE OK TIME in ms
+
+***
+### R9 
+**command:** drvo
+
+**Description:** Sets the driver configuration at power up to ON
+
+**Command Format:** drvo
+
+***
+### R10
+**command:** drvf
+
+**Description:** Sets the driver configuration at power up to OFF (default)
+
+**Command Format:** drvf
+
+***
+### R11 Oxxxx.xx Cyyyy.yy Pzzzzz
+**command:** sdr1
+
+**Description:** Sets OPEN, CLOSE, and COUNT in one command
+
+**Command Format:** xxxx.xx,yyyy.yy,zzzzzsdr1 Where xxxx.xx is the OPEN time (in ms) Where yyyy.yy is the CLOSE time (in ms) Where zzzzz is COUNT
+
+**Note:** currently not implemented!
+
+***
+### R12 Px
+**command:** chtr
+
+**Description:** Sets the heater mode
+
+**Command Format:** xchtr Where x equals:
+* 0chtr Disables the corresponding channel
+* 1chtr Enables the corresponding channel
+* 2chtr Reads back the status (enabled / disabled) of the corresponding channel
+* 3chtr Sets the heater mode to remote
+
+***
+### R13 Pxxx.x
+**command:** stmp
+
+**Description:** Sets the heater temperature setpoint
+
+**Command Format:** xxx.xstmp Where xxx.x = temperature setting in degrees C **NOTE:** Temperature must be entered in °C.
+
+***
+### R14
+**command:** rhtr
+
+**Description:** Returns the heater status
+
+**Command Format:** rhtr
+
+***
+### R15 Pxx.x
+**command:** trng
+
+**Description:** Sets the adjustable temperature range limit for I/O 1 pin 5 (Status of Temperature)
+
+**Command Format:** xx.xtrnge Where xx.x = temperature range limit for pin 5 (0.5–12.0° C) **NOTES:**
+* Default is 6° C.
+* Temperature must be entered in °C.
+
+***
+### R16
+**command:** rrng
+
+**Description:** Reads the adjustable temperature range limit for I/O 1 pin 5 (Status of Temperature)
+
+**Command Format:** rrng
+
+***
+### R17 Px
+**command:** rzpr
+
+**Description:** Sets the close (rise) profile of the valve
+
+**Command Format:** Xrzpr Where X = selections 1–6
+
+***
+### R18 Px
+**command:** flpr
+
+**Description:** Sets the open (fall) profile of the valve
+
+**Command Format:** Xflpr Where X = selections 1–6
+
+***
+### R19 Pxxx
+**command:** strk
+
+**Description:** Sets the stroke of the valve
+
+**Command Format:** xstrk Where xxx = stroke adjustment in volts **NOTE:**
+* Only valid in Ramp mode.
+* have to use 3 values for stroke
+* value set as percentage
+
+
 
 
 **command:** 
