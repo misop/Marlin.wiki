@@ -1,5 +1,3 @@
-# Modified source code from original Marlin
-
 This section of the wiki documents the changes needed in Marlin to use a secondary serial connection to communicate with Picopulse and the rationale behind them.
 
 ### parser.h
@@ -20,4 +18,4 @@ This is the main edited file we did the following changes:
 * included HardwareSerial.h
 * modified gcode_M42 to be able to set even for printing heads
 * added new function to handle communication with Picopulse
-* added new g-code commands R1-R32 to implement Picopulse communication protocol, for more details please see the documentation
+* added new g-code commands R1-R32 to implement Picopulse communication protocol, for more details please see the [documentation](https://github.com/misop/Marlin/wiki/Picopulse-Documentation)
