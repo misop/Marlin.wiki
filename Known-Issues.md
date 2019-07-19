@@ -1,0 +1,2 @@
+* the Picopusle control parameters are processed before the printing in conitnuous mode is finished. This can lead to a premature change in parameters. _should look into Marlin to see why_
+* Sometimes double dotting in dot mode
